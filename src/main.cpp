@@ -46,7 +46,7 @@ static void doAction(Act a, bool down) {
             if (down && pl->m_isPracticeMode) pl->createCheckpoint();
             break;
         case Act::RemoveCP:
-            if (down && pl->m_isPracticeMode) pl->removeLastCheckpoint();
+                        if (down && pl->m_isPracticeMode && pl->m_uiLayer) pl->m_uiLayer->onDeleteCheck(nullptr);
             break;
     }
 }
