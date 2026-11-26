@@ -54,10 +54,17 @@ static void doAction(Act a, bool down) {
 static enumKeyCodes parseKey(std::string s) {
     for (auto& c : s) c = static_cast<char>(toupper(static_cast<unsigned char>(c)));
     if (s.empty()) return KEY_None;
-    if (s.size() == 1) {
+        if (s.size() == 1) {
         char c = s[0];
         if (c >= 'A' && c <= 'Z') return static_cast<enumKeyCodes>(KEY_A + (c - 'A'));
         if (c >= '0' && c <= '9') return static_cast<enumKeyCodes>(KEY_Zero + (c - '0'));
+    }
+    if (s.size() >= 2 && s[0] == 'F' && isdigit(static_cast<unsigned char>(s[1]))) {
+        int n = atoi(s.c_str() + 1);
+        if (n >= 1 && n <= 12) return static_cast<enumKeyCodes>(KEY_F1 + (n - 1));
+    }
+    if (s == "SPACE") return KEY_Space;
+    if (s == "UP") return KEY_Up;
     }
     if (s == "SPACE") return KEY_Space;
     if (s == "UP") return KEY_Up;
