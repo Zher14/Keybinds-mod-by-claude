@@ -65,9 +65,6 @@ static enumKeyCodes parseKey(std::string s) {
     }
     if (s == "SPACE") return KEY_Space;
     if (s == "UP") return KEY_Up;
-    }
-    if (s == "SPACE") return KEY_Space;
-    if (s == "UP") return KEY_Up;
     if (s == "DOWN") return KEY_Down;
     if (s == "LEFT") return KEY_Left;
     if (s == "RIGHT") return KEY_Right;
