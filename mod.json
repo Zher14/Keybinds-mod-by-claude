@@ -1,0 +1,132 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081"
+	},
+	"version": "v2.7.0",
+	"id": "ai.predictivebuffer",
+	"name": "InputAlign",
+	"developer": "lilWC",
+	"description": "Trajectory-based 1-2 frame press and wave release input buffer with macro analysis.",
+	"resources": {
+		"sprites": [
+			"resources/*.png"
+		]
+	},
+	"settings": {
+		"enabled": {
+			"name": "Enabled",
+			"description": "Turns the input buffer on or off.",
+			"type": "bool",
+			"default": true
+		},
+		"invisible-trajectory": {
+			"name": "Invisible trajectory",
+			"description": "The buffer simulates your trajectory ahead of time without drawing it, and gives your click when the trajectory is safe (within your tick limit). When off, clicks pass through untouched.",
+			"type": "bool",
+			"default": true
+		},
+		"cbf-sync": {
+			"name": "CBF sync",
+			"description": "Keep the buffer in sync with Click Between Frames (it counts real ticks and reads CBF partial steps). When off and CBF is installed, the buffer lets clicks through untouched.",
+			"type": "bool",
+			"default": true
+		},
+		"language": {
+			"name": "Menu language",
+			"description": "Language of the Buffer menu. You can also switch it with the language button at the top of the menu.",
+			"type": "string",
+			"default": "Español",
+			"one-of": [
+				"Español",
+				"English"
+			]
+		},
+		"normal-ticks": {
+			"name": "Normal ticks",
+			"description": "Max delay (in ticks) for cube, ball, UFO, spider, robot and swing. 4 ticks = 1 frame at 60 fps.",
+			"type": "int",
+			"default": 2,
+			"min": 0,
+			"max": 40,
+			"control": {
+				"slider": true
+			}
+		},
+		"wave-ticks": {
+			"name": "Wave ticks",
+			"description": "Max delay (in ticks) while in wave. 4 ticks = 1 frame at 60 fps.",
+			"type": "int",
+			"default": 2,
+			"min": 0,
+			"max": 40,
+			"control": {
+				"slider": true
+			}
+		},
+		"spam-guard": {
+			"name": "Spam guard",
+			"description": "When you click fast (3+ clicks closer than the spam interval) the buffer lets inputs through untouched. Also protects FPS.",
+			"type": "bool",
+			"default": true
+		},
+		"spam-interval": {
+			"name": "Spam interval (ticks)",
+			"description": "Clicks closer together than this count as spam. 20 ticks = 12 clicks/sec.",
+			"type": "int",
+			"default": 20,
+			"min": 4,
+			"max": 60,
+			"control": {
+				"slider": true
+			}
+		},
+		"buffer-normal": {
+			"name": "Buffer in cube and others",
+			"description": "Use the buffer in cube, ball, UFO, spider, robot and swing.",
+			"type": "bool",
+			"default": true
+		},
+		"buffer-wave": {
+			"name": "Buffer in wave",
+			"description": "Use the buffer while in wave.",
+			"type": "bool",
+			"default": true
+		},
+		"buffer-practice-only": {
+			"name": "Buffer only in practice mode",
+			"description": "The buffer only acts in Practice Mode; normal runs are left untouched.",
+			"type": "bool",
+			"default": false
+		},
+		"macro-record": {
+			"name": "Record and analyze my runs",
+			"description": "The buffer notes every input it analyzed and the delay it needed, per level, so the Macro page can recommend better tick limits. It only records statistics, it never replays inputs.",
+			"type": "bool",
+			"default": true
+		},
+		"macro-file": {
+			"name": "Reference macro file",
+			"description": "A macro to analyze: an xdBot macro saved as .gdr.json (or any GDR-style .json with an \"inputs\" list), or a .txt/.csv with one \"frame action\" per line. Binary .gdr / .gdr2 / .cml are not read. The buffer NEVER replays it: it only compares it with your real clicks to recommend better tick limits.",
+			"type": "file",
+			"default": "",
+			"control": {
+				"dialog": "open",
+				"filters": [
+					{
+						"description": "Macros",
+						"files": [
+							"*.json",
+							"*.txt",
+							"*.csv"
+						]
+					}
+				]
+			}
+		},
+		"macro-compare": {
+			"name": "Compare my clicks with the macro",
+			"description": "While you play, each click is matched with the nearest macro input (same type, within 40 ticks) and the difference is recorded. Needs a macro file loaded and \"Record and analyze my runs\" on.",
+			"type": "bool",
+			"defaul
